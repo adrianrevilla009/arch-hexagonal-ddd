@@ -6,6 +6,20 @@ Two modules in one Maven project, `orders` and `inventory`, where inventory hide
 
 Show module boundaries inside a single deployable: other modules may use only the public API type, never the internals.
 
+## Structure
+
+```
+modulith-boundaries/
+  pom.xml
+  src/main/java/lab/inventory/InventoryApi.java
+  src/main/java/lab/inventory/internal/StockInventory.java
+  src/main/java/lab/orders/OrdersApi.java
+  src/test/java/lab/ModuleBoundariesTest.java
+  src/test/java/lab/fixture/orders/Sneaky.java
+```
+
+Sources under `src/main/java`, tests under `src/test/java`. Prerequisites: Java 21 and Maven 3.8+ (see the [root README](../README.md)).
+
 ## Run it
 
 ```
@@ -30,3 +44,7 @@ Expected: `ModuleBoundariesTest` runs 3 tests with no failures and Maven reports
 
 - When the code will be split into separate services anyway and you need contract tests instead.
 - If you already use Spring Modulith or Java modules, which give you this verification built in.
+
+## See also
+
+- [Root README](../README.md): overview of all six folders and how to run them together.

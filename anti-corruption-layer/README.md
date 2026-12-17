@@ -6,6 +6,21 @@ A legacy order record with cryptic fields, a clean `Order` domain model, a trans
 
 Keep a legacy system's naming, status codes and amount format out of the domain by translating at one boundary.
 
+## Structure
+
+```
+anti-corruption-layer/
+  pom.xml
+  src/main/java/lab/legacy/LegacyOrderRecord.java
+  src/main/java/lab/orders/adapter/LegacyOrderTranslator.java
+  src/main/java/lab/orders/adapter/LegacyOrdersAdapter.java
+  src/main/java/lab/orders/application/LegacyOrders.java
+  src/main/java/lab/orders/domain/Order.java
+  src/test/java/lab/orders/AntiCorruptionLayerTest.java
+```
+
+Sources under `src/main/java`, tests under `src/test/java`. Prerequisites: Java 21 and Maven 3.8+ (see the [root README](../README.md)).
+
 ## Run it
 
 ```
@@ -30,3 +45,7 @@ Expected: `AntiCorruptionLayerTest` runs 4 tests with no failures and Maven repo
 
 - When the upstream model is already close to yours and you control it.
 - For a one-off data migration, where a throwaway script is enough.
+
+## See also
+
+- [Root README](../README.md): overview of all six folders and how to run them together.

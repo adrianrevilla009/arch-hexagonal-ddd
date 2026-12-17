@@ -6,6 +6,20 @@ A small three-layer Orders codebase (`domain`, `application`, `adapter`) and an 
 
 Turn the architecture rules into tests: the domain uses no framework code and dependencies only point inward.
 
+## Structure
+
+```
+archunit-enforced/
+  pom.xml
+  src/main/java/lab/orders/adapter/OrderController.java
+  src/main/java/lab/orders/application/OrderService.java
+  src/main/java/lab/orders/domain/Order.java
+  src/test/java/lab/fixture/domain/BadEntity.java
+  src/test/java/lab/orders/ArchitectureTest.java
+```
+
+Sources under `src/main/java`, tests under `src/test/java`. Prerequisites: Java 21 and Maven 3.8+ (see the [root README](../README.md)).
+
 ## Run it
 
 ```
@@ -30,3 +44,7 @@ Expected: `ArchitectureTest` passes (the two `@ArchTest` rules plus `rulesReject
 
 - In a very small or short-lived codebase where code review is enough.
 - When the project already uses a module system or build-level modules that enforce the same boundaries.
+
+## See also
+
+- [Root README](../README.md): overview of all six folders and how to run them together.

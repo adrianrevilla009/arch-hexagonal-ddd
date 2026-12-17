@@ -6,6 +6,22 @@ A hexagonal Orders slice: one inbound port, one outbound port, a CLI adapter, an
 
 Show how the application owns its ports, so the use case runs with any adapter on either side and the domain stays free of infrastructure.
 
+## Structure
+
+```
+ports-adapters/
+  pom.xml
+  src/main/java/lab/orders/adapter/CliAdapter.java
+  src/main/java/lab/orders/adapter/InMemoryOrderRepository.java
+  src/main/java/lab/orders/application/OrderRepository.java
+  src/main/java/lab/orders/application/OrderService.java
+  src/main/java/lab/orders/application/PlaceOrder.java
+  src/main/java/lab/orders/domain/Order.java
+  src/test/java/lab/orders/OrderServiceTest.java
+```
+
+Sources under `src/main/java`, tests under `src/test/java`. Prerequisites: Java 21 and Maven 3.8+ (see the [root README](../README.md)).
+
 ## Run it
 
 ```
@@ -32,3 +48,7 @@ Expected: `OrderServiceTest` runs 2 tests with no failures and Maven reports BUI
 
 - For a throwaway script or a CRUD service with one storage backend, direct calls are simpler.
 - When there is only ever one driving and one driven technology and no need to test the use case in isolation.
+
+## See also
+
+- [Root README](../README.md): overview of all six folders and how to run them together.

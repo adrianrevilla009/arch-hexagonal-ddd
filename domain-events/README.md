@@ -6,6 +6,19 @@ An `Order` aggregate that records `OrderPlaced` and `OrderCancelled` events, and
 
 Show how an aggregate can announce what happened without calling other components, and how the application layer dispatches those facts afterwards.
 
+## Structure
+
+```
+domain-events/
+  pom.xml
+  src/main/java/lab/orders/application/EventPublisher.java
+  src/main/java/lab/orders/domain/DomainEvent.java
+  src/main/java/lab/orders/domain/Order.java
+  src/test/java/lab/orders/DomainEventsTest.java
+```
+
+Sources under `src/main/java`, tests under `src/test/java`. Prerequisites: Java 21 and Maven 3.8+ (see the [root README](../README.md)).
+
 ## Run it
 
 ```
@@ -30,3 +43,7 @@ Expected: `DomainEventsTest` runs 3 tests with no failures and Maven reports BUI
 
 - When a single method call to a known collaborator is enough and nobody else needs to react.
 - When events must survive crashes or reach other services; use an outbox and a broker instead.
+
+## See also
+
+- [Root README](../README.md): overview of all six folders and how to run them together.

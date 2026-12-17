@@ -6,6 +6,18 @@ An `Order` aggregate root with order lines and a `Money` value object, plus test
 
 Make invalid orders impossible to build or modify: all rules live in the domain classes, not in callers.
 
+## Structure
+
+```
+aggregates-value-objects/
+  pom.xml
+  src/main/java/lab/orders/domain/Money.java
+  src/main/java/lab/orders/domain/Order.java
+  src/test/java/lab/orders/domain/OrderTest.java
+```
+
+Sources under `src/main/java`, tests under `src/test/java`. Prerequisites: Java 21 and Maven 3.8+ (see the [root README](../README.md)).
+
 ## Run it
 
 ```
@@ -30,3 +42,7 @@ Expected: `OrderTest` runs 7 tests with no failures and Maven reports BUILD SUCC
 
 - For plain data holders or reporting read models with no real rules, an anemic record is simpler and honest.
 - When validation depends on other aggregates or external data; that cannot live inside one aggregate.
+
+## See also
+
+- [Root README](../README.md): overview of all six folders and how to run them together.

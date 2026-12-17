@@ -18,6 +18,43 @@ Six small Java projects that show hexagonal architecture and domain-driven desig
 - Java 21
 - Maven 3.8 or newer (each folder has its own `pom.xml`; run commands from inside the folder)
 
+## Repository layout
+
+```
+arch-hexagonal-ddd/
+  LICENSE
+  README.md
+  ports-adapters/           (pom.xml, src/main, src/test)
+  aggregates-value-objects/ (pom.xml, src/main, src/test)
+  domain-events/            (pom.xml, src/main, src/test)
+  anti-corruption-layer/    (pom.xml, src/main, src/test)
+  archunit-enforced/        (pom.xml, src/main, src/test)
+  modulith-boundaries/      (pom.xml, src/main, src/test)
+```
+
+There is no parent POM: every folder is a standalone Maven project with its own `pom.xml` (release 21, JUnit Jupiter; the two ArchUnit folders also use `archunit-junit5`). Each folder README lists its files, goal, trade-offs and when not to use the pattern.
+
+## Tests per folder
+
+| Folder | Test class | Tests |
+| --- | --- | --- |
+| `ports-adapters` | `OrderServiceTest` | 2 |
+| `aggregates-value-objects` | `OrderTest` | 7 |
+| `domain-events` | `DomainEventsTest` | 3 |
+| `anti-corruption-layer` | `AntiCorruptionLayerTest` | 4 |
+| `archunit-enforced` | `ArchitectureTest` | 3 (2 `@ArchTest` rules + 1 fixture check) |
+| `modulith-boundaries` | `ModuleBoundariesTest` | 3 |
+
+## Run everything
+
+From the repository root:
+
+```
+for d in */; do (cd "$d" && mvn -q test) || echo "FAILED: $d"; done
+```
+
+A silent run with no `FAILED` lines means every folder built and passed.
+
 ## How to read it
 
 Start with `ports-adapters` for the basic shape, then `archunit-enforced` to see how the rules are checked. The other folders are independent and can be read in any order. They share a tiny Orders domain.
